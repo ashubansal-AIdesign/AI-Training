@@ -1,0 +1,24 @@
+Pattern selection note, Day 1
+
+1. Support ticket sorting: routing
+
+Problem: Incoming tickets need to go to billing, technical or account teams.
+Why: The categories are known, so one classification step can send each ticket down a fixed path.
+Rejected: An agent, which adds cost and unpredictability for no clear benefit.
+Main risk: Misclassification. Send unclear tickets to a human.
+
+2. Proposal drafting: evaluator-optimiser
+
+Problem: Draft proposal sections that must cover all client requirements.
+Why: One model call writes, another checks against a requirements list, and the draft is revised.
+Rejected: A single prompt, which may miss requirements with no check to catch it.
+Main risk: Endless revisions. Limit it to two or three rounds and have a person approve.
+
+3. Production incident investigation: agent
+
+Problem: Find the cause of a failure using logs, metrics and recent deployments.
+Why: The next step depends on what was just found, so the path can't be fixed in advance.
+Rejected: Prompt chaining, because its steps are predefined.
+Main risk: Wrong actions or runaway cost. Use read-only tools and a step limit.
+
+Guiding rule: start with the simplest approach that works, and use an agent only when the steps can't be predicted.
