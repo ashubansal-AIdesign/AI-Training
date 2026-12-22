@@ -54,10 +54,12 @@ async def maybe_fail():
 
 
 @app.get("/tickets", dependencies=[Depends(maybe_fail)])
-def list_tickets(status: str | None = None, customer_id: str | None = None):
+def list_tickets(status: str | None = None, customer_id: str | None = None,
+                 priority: str | None = None):
     rows = [t for t in TICKETS.values()
             if (not status or t["status"] == status)
-            and (not customer_id or t["customer_id"] == customer_id)]
+            and (not customer_id or t["customer_id"] == customer_id)
+            and (not priority or t["priority"] == priority)]
     return rows
 
 

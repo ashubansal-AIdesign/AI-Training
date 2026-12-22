@@ -19,6 +19,12 @@ check("malformed id", "get_ticket", {"ticket_id": "abc"}, True, "Expected the fo
 check("bad status value", "update_ticket_status", {"ticket_id": "T-101", "status": "done"}, True, "Invalid arguments")
 check("missing argument", "get_customer", {}, True, "Wrong arguments")
 check("unknown tool", "delete_everything", {}, True, "Unknown tool")
+check("priority filter", "search_tickets", {"priority": "high"}, False, '"total": 1')
+for i in range(7):
+    run_tool("add_ticket_comment", {"ticket_id": "T-103", "comment": f"note {i}"})
+check("long comment list is trimmed", "get_ticket", {"ticket_id": "T-103"}, False, '"comments_total": 7')
+out, _ = run_tool("get_ticket", {"ticket_id": "T-103"})
+print("PASS" if "note 0" not in out and "note 6" in out else "FAIL", " only the latest 5 comments are shown")
 chaos("flaky")
 check("flaky service recovers via retry", "get_ticket", {"ticket_id": "T-102"}, False, "Invoice")
 chaos("error500")
