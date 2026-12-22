@@ -3,7 +3,7 @@ import json, os, re, time
 import httpx
 
 BASE = os.getenv("API_URL", "http://127.0.0.1:8000")
-TIMEOUT, RETRIES, MAX_CHARS = 3.0, 2, 4000
+TIMEOUT, RETRIES, MAX_CHARS, MAX_COMMENTS = 3.0, 2, 4000, 5
 
 
 class ToolError(Exception):
@@ -41,10 +41,11 @@ def _check_id(value, prefix, label):
         raise ToolError(f"Invalid {label} '{value}'. Expected the form {prefix}-123.")
 
 
-def search_tickets(status=None, customer_id=None, limit=5):
+def search_tickets(status=None, customer_id=None, priority=None, limit=5):
     if customer_id:
         _check_id(customer_id, "C", "customer_id")
-    params = {k: v for k, v in {"status": status, "customer_id": customer_id}.items() if v}
+    params = {k: v for k, v in {"status": status, "customer_id": customer_id,
+                                      "priority": priority}.items() if v}
     rows = call_api("GET", "/tickets", params=params)
     short = [{k: t[k] for k in ("id", "title", "status", "priority")} for t in rows[:limit]]
     return {"total": len(rows), "shown": len(short), "tickets": short}
@@ -52,7 +53,11 @@ def search_tickets(status=None, customer_id=None, limit=5):
 
 def get_ticket(ticket_id):
     _check_id(ticket_id, "T", "ticket_id")
-    return call_api("GET", f"/tickets/{ticket_id}")
+    ticket = call_api("GET", f"/tickets/{ticket_id}")
+    comments = ticket.pop("comments")  # keep only the latest few to save tokens
+    ticket["comments_total"] = len(comments)
+    ticket["latest_comments"] = comments[-MAX_COMMENTS:]
+    return ticket
 
 
 def update_ticket_status(ticket_id, status):
@@ -83,11 +88,12 @@ STATUS = {"type": "string", "enum": ["open", "in_progress", "resolved", "closed"
 TICKET_ID = {"type": "string", "description": "Ticket ID such as T-101."}
 SPECS = [
     _spec("search_tickets",
-          "Find support tickets, optionally filtered by status or customer. Returns id, title, status and "
+          "Find support tickets, optionally filtered by status, priority or customer. Returns id, title, status and "
           "priority only; call get_ticket for full details. Use this first when you don't know a ticket ID.",
           {"status": STATUS, "customer_id": {"type": "string", "description": "Customer ID such as C-1."},
+           "priority": {"type": "string", "enum": ["low", "medium", "high"]},
            "limit": {"type": "integer", "minimum": 1, "maximum": 20, "description": "Max tickets to return. Default 5."}}, []),
-    _spec("get_ticket", "Get one ticket in full: customer_id, status, priority and comments.",
+    _spec("get_ticket", "Get one ticket: customer_id, status, priority, comment count and the latest 5 comments.",
           {"ticket_id": TICKET_ID}, ["ticket_id"]),
     _spec("update_ticket_status", "Change a ticket's status. This modifies data.",
           {"ticket_id": TICKET_ID, "status": STATUS}, ["ticket_id", "status"]),
