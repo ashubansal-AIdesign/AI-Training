@@ -1,0 +1,4 @@
+anthropic
+# Optional: only for RETRIEVER=vector (Qdrant + local embeddings)
+qdrant-client
+fastembed

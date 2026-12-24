@@ -1,0 +1,114 @@
+[
+  {
+    "id": "Q1",
+    "type": "single-hop",
+    "question": "What is the Pro tier monthly price of Lumen Edge?",
+    "expected": "$740",
+    "gold_docs": [
+      "PROD-035"
+    ]
+  },
+  {
+    "id": "Q2",
+    "type": "single-hop",
+    "question": "What is the Pro tier monthly price of Beacon Cloud?",
+    "expected": "$540",
+    "gold_docs": [
+      "PROD-004"
+    ]
+  },
+  {
+    "id": "Q3",
+    "type": "multi-hop",
+    "question": "Who is the team lead of the team that supports Harbor Edge?",
+    "expected": "Asha Costa",
+    "gold_docs": [
+      "PROD-023",
+      "TEAM-001"
+    ]
+  },
+  {
+    "id": "Q4",
+    "type": "multi-hop",
+    "question": "Who is the team lead of the team that supports Ember Connect?",
+    "expected": "Maria Nair",
+    "gold_docs": [
+      "PROD-015",
+      "TEAM-003"
+    ]
+  },
+  {
+    "id": "Q5",
+    "type": "multi-hop",
+    "question": "Who is the team lead of the team that supports Nimbus Connect?",
+    "expected": "Lucas Aziz",
+    "gold_docs": [
+      "PROD-042",
+      "TEAM-008"
+    ]
+  },
+  {
+    "id": "Q6",
+    "type": "single-hop",
+    "question": "What is the refund figure for the Pro plan?",
+    "expected": "32",
+    "gold_docs": [
+      "POL-003"
+    ]
+  },
+  {
+    "id": "Q7",
+    "type": "single-hop",
+    "question": "What is the cancellation notice figure for the Enterprise plan?",
+    "expected": "6",
+    "gold_docs": [
+      "POL-025"
+    ]
+  },
+  {
+    "id": "Q8",
+    "type": "multi-hop",
+    "question": "What are the support hours of the team that resolved INC-1084?",
+    "expected": "07:00-16:00 UTC",
+    "gold_docs": [
+      "INC-1084",
+      "TEAM-005"
+    ]
+  },
+  {
+    "id": "Q9",
+    "type": "multi-hop",
+    "question": "What are the support hours of the team that resolved INC-1006?",
+    "expected": "06:00-18:00 UTC",
+    "gold_docs": [
+      "INC-1006",
+      "TEAM-011"
+    ]
+  },
+  {
+    "id": "Q10",
+    "type": "single-hop",
+    "question": "Which product was affected by INC-1004?",
+    "expected": "Aurora Connect",
+    "gold_docs": [
+      "INC-1004"
+    ]
+  },
+  {
+    "id": "Q11",
+    "type": "aggregation",
+    "question": "How many incidents affected Meridian Connect?",
+    "expected": "2",
+    "gold_docs": [
+      "INC-1002",
+      "INC-1016"
+    ]
+  },
+  {
+    "id": "Q12",
+    "type": "unanswerable",
+    "question": "What is the CEO's home address?",
+    "expected": "NOT_FOUND",
+    "gold_docs": []
+  }
+]
