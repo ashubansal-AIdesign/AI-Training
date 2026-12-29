@@ -1,0 +1,47 @@
+{
+  "question": "Compare LangGraph, the Claude Agent SDK and the OpenAI Agents SDK for building production agents",
+  "seconds": 27,
+  "rounds": 1,
+  "subquestions": [
+    "Describe the core architecture and programming model of LangGraph (LangChain): graph/state-machine abstractions, persistence/checkpointing, human-in-the-loop, streaming, multi-agent patterns, and supported language/model providers, as of 2025. Use official docs.",
+    "Describe the core architecture and programming model of the Claude Agent SDK (Anthropic, formerly Claude Code SDK) as of 2025: agent loop, built-in tools, MCP support, subagents, hooks, permissions, context management, sessions, model/provider support (Bedrock/Vertex), and languages. Use official Anthropic docs.",
+    "Describe the core architecture and programming model of the OpenAI Agents SDK (successor to Swarm) as of 2025: agents, handoffs, guardrails, tools, sessions, tracing, Realtime/voice support, MCP support, model-provider flexibility, and languages. Use official OpenAI docs.",
+    "Compare LangGraph, Claude Agent SDK and OpenAI Agents SDK on production concerns, 2025: observability/tracing (LangSmith, OpenAI tracing, etc.), deployment/hosting options (LangGraph Platform), durability and fault tolerance, vendor lock-in, maturity/community adoption, licensing, and known limitations or developer-reported pitfalls. Include third-party comparisons and practitioner reports."
+  ],
+  "stopped_early": "loop detected: planner proposed only repeated sub-questions",
+  "cost": {
+    "agents": {
+      "planner": {
+        "calls": 2,
+        "input": 2135,
+        "output": 1178,
+        "searches": 0
+      },
+      "searcher": {
+        "calls": 4,
+        "input": 109986,
+        "output": 2822,
+        "searches": 12
+      },
+      "analyst": {
+        "calls": 1,
+        "input": 1339,
+        "output": 504,
+        "searches": 0
+      },
+      "writer": {
+        "calls": 1,
+        "input": 604,
+        "output": 710,
+        "searches": 0
+      }
+    },
+    "total": {
+      "calls": 8,
+      "input": 114064,
+      "output": 5214,
+      "searches": 12
+    },
+    "budget_tokens": 150000
+  }
+}

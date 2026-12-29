@@ -1,0 +1,34 @@
+{
+  "question": "Compare LangGraph, the Claude Agent SDK and the OpenAI Agents SDK for building production agents",
+  "seconds": 16,
+  "rounds": 1,
+  "subquestions": [
+    "Architecture and core abstractions: How do LangGraph (LangChain), the Claude Agent SDK (Anthropic, formerly Claude Code SDK) and the OpenAI Agents SDK (successor to Swarm) each model agents? Cover graph/state machine vs agent loop vs handoffs, multi-agent orchestration patterns, tool definition, MCP support, and model/provider lock-in, based on official docs as of 2025.",
+    "Production readiness features: How do LangGraph, the Claude Agent SDK and the OpenAI Agents SDK handle state persistence/checkpointing, durable execution, human-in-the-loop, streaming, guardrails, permissions/sandboxing, error handling and retries, and context management/memory? Use official documentation and recent release notes (2025).",
+    "Observability, deployment and ecosystem: What tracing, evaluation and monitoring tools and deployment options are available for LangGraph (LangSmith, LangGraph Platform/Server), the Claude Agent SDK, and the OpenAI Agents SDK (built-in tracing, Evals, AgentKit)? Include language support, licensing/pricing, maturity, community adoption and version stability as of 2025."
+  ],
+  "stopped_early": "budget: token budget reached for analyst (79379/48000); only 3 of 4 sub-questions were run (budget); writer skipped (token budget reached for writer (79379/60000))",
+  "cost": {
+    "agents": {
+      "planner": {
+        "calls": 1,
+        "input": 691,
+        "output": 600,
+        "searches": 0
+      },
+      "searcher": {
+        "calls": 3,
+        "input": 74813,
+        "output": 3275,
+        "searches": 9
+      }
+    },
+    "total": {
+      "calls": 4,
+      "input": 75504,
+      "output": 3875,
+      "searches": 9
+    },
+    "budget_tokens": 60000
+  }
+}
