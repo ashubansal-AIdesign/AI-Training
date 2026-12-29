@@ -1,0 +1,30 @@
+{
+  "question": "<a broad question of your choice>",
+  "seconds": 20,
+  "rounds": 0,
+  "subquestions": [],
+  "stopped_early": "loop detected: planner proposed only repeated sub-questions",
+  "cost": {
+    "agents": {
+      "planner": {
+        "calls": 1,
+        "input": 664,
+        "output": 600,
+        "searches": 0
+      },
+      "writer": {
+        "calls": 1,
+        "input": 219,
+        "output": 454,
+        "searches": 0
+      }
+    },
+    "total": {
+      "calls": 2,
+      "input": 883,
+      "output": 1054,
+      "searches": 0
+    },
+    "budget_tokens": 150000
+  }
+}

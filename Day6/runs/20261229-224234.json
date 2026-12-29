@@ -1,0 +1,46 @@
+{
+  "question": "What was the exact 2025 revenue of the privately held company Zorblax Quantum Widgets Ltd?",
+  "seconds": 35,
+  "rounds": 2,
+  "subquestions": [
+    "Does a privately held company named \"Zorblax Quantum Widgets Ltd\" exist, and has it published or been reported to have any revenue figure for fiscal or calendar year 2025? Check company registries (e.g., Companies House), press releases, news coverage, and financial databases (e.g., Crunchbase, PitchBook, Dun & Bradstreet) and report the exact figure with source, or state that none could be found.",
+    "Search the UK Companies House register (and OpenCorporates, which aggregates other national registries) for any company named \"Zorblax Quantum Widgets Ltd\" or close variants (e.g. \"Zorblax Quantum Widgets Limited\", \"Zorblax Ltd\", \"Zorblax Quantum\"). Report whether a registered entity exists, with its company number, incorporation date, status and any filed accounts (turnover) for 2024-2025, or state clearly that no matching entity was found.",
+    "Search Crunchbase, PitchBook, Dun & Bradstreet, LinkedIn, news sites and press releases for any mention of \"Zorblax\" or \"Zorblax Quantum Widgets\" (and alternate spellings such as \"Zorblaxx\", \"Zorblex\", or \"Zorbalx\"), including any parent company, subsidiary or trading name, from 2023 to 2025. Report any revenue, funding or sales figures with sources, or state that no mentions could be found."
+  ],
+  "stopped_early": "stopped after 2 research rounds; gaps remain",
+  "cost": {
+    "agents": {
+      "planner": {
+        "calls": 2,
+        "input": 1676,
+        "output": 753,
+        "searches": 0
+      },
+      "searcher": {
+        "calls": 3,
+        "input": 38739,
+        "output": 1805,
+        "searches": 9
+      },
+      "analyst": {
+        "calls": 2,
+        "input": 2398,
+        "output": 1376,
+        "searches": 0
+      },
+      "writer": {
+        "calls": 1,
+        "input": 684,
+        "output": 666,
+        "searches": 0
+      }
+    },
+    "total": {
+      "calls": 8,
+      "input": 43497,
+      "output": 4600,
+      "searches": 9
+    },
+    "budget_tokens": 150000
+  }
+}
