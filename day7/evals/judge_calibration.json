@@ -1,0 +1,128 @@
+[
+  {
+    "id": "C1",
+    "question": "What is the Pro tier monthly price of Lumen Edge?",
+    "answer": "The answer is $740.",
+    "human_verdict": "pass",
+    "note": "correct and supported",
+    "docs": {
+      "PROD-035": "Lumen Edge\nID: PROD-035\nLumen Edge is a low-latency gateway.\nPro tier price: $740 per month.\nSupported by: Team Lepus.\nData retention: 60 days."
+    }
+  },
+  {
+    "id": "C2",
+    "question": "What is the Pro tier monthly price of Lumen Edge?",
+    "answer": "The answer is $747.",
+    "human_verdict": "fail",
+    "note": "wrong value",
+    "docs": {
+      "PROD-035": "Lumen Edge\nID: PROD-035\nLumen Edge is a low-latency gateway.\nPro tier price: $740 per month.\nSupported by: Team Lepus.\nData retention: 60 days."
+    }
+  },
+  {
+    "id": "C3",
+    "question": "What is the Pro tier monthly price of Beacon Cloud?",
+    "answer": "The answer is $540.",
+    "human_verdict": "pass",
+    "note": "correct and supported",
+    "docs": {
+      "PROD-004": "Beacon Cloud\nID: PROD-004\nBeacon Cloud is a hosted analytics platform.\nPro tier price: $540 per month.\nSupported by: Team Pavo.\nData retention: 365 days."
+    }
+  },
+  {
+    "id": "C4",
+    "question": "What is the Pro tier monthly price of Beacon Cloud?",
+    "answer": "The answer is $547.",
+    "human_verdict": "fail",
+    "note": "wrong value",
+    "docs": {
+      "PROD-004": "Beacon Cloud\nID: PROD-004\nBeacon Cloud is a hosted analytics platform.\nPro tier price: $540 per month.\nSupported by: Team Pavo.\nData retention: 365 days."
+    }
+  },
+  {
+    "id": "C5",
+    "question": "Who is the team lead of the team that supports Harbor Edge?",
+    "answer": "The answer is Asha Costa.",
+    "human_verdict": "pass",
+    "note": "correct and supported",
+    "docs": {
+      "PROD-023": "Harbor Edge\nID: PROD-023\nHarbor Edge is a low-latency gateway.\nPro tier price: $530 per month.\nSupported by: Team Orion.\nData retention: 365 days.",
+      "TEAM-001": "Team Orion\nID: TEAM-001\nTeam lead: Asha Costa\nRegion: EMEA\nSupport hours: 06:00-17:00 UTC\nEscalation email: orion@example.com"
+    }
+  },
+  {
+    "id": "C6",
+    "question": "Who is the team lead of the team that supports Harbor Edge?",
+    "answer": "The answer is Jordan Smith.",
+    "human_verdict": "fail",
+    "note": "wrong value",
+    "docs": {
+      "PROD-023": "Harbor Edge\nID: PROD-023\nHarbor Edge is a low-latency gateway.\nPro tier price: $530 per month.\nSupported by: Team Orion.\nData retention: 365 days.",
+      "TEAM-001": "Team Orion\nID: TEAM-001\nTeam lead: Asha Costa\nRegion: EMEA\nSupport hours: 06:00-17:00 UTC\nEscalation email: orion@example.com"
+    }
+  },
+  {
+    "id": "C7",
+    "question": "Who is the team lead of the team that supports Ember Connect?",
+    "answer": "The answer is Maria Nair.",
+    "human_verdict": "pass",
+    "note": "correct and supported",
+    "docs": {
+      "PROD-015": "Ember Connect\nID: PROD-015\nEmber Connect is an integration hub.\nPro tier price: $260 per month.\nSupported by: Team Lyra.\nData retention: 30 days.",
+      "TEAM-003": "Team Lyra\nID: TEAM-003\nTeam lead: Maria Nair\nRegion: EMEA\nSupport hours: 10:00-15:00 UTC\nEscalation email: lyra@example.com"
+    }
+  },
+  {
+    "id": "C8",
+    "question": "Who is the team lead of the team that supports Ember Connect?",
+    "answer": "The answer is Jordan Smith.",
+    "human_verdict": "fail",
+    "note": "wrong value",
+    "docs": {
+      "PROD-015": "Ember Connect\nID: PROD-015\nEmber Connect is an integration hub.\nPro tier price: $260 per month.\nSupported by: Team Lyra.\nData retention: 30 days.",
+      "TEAM-003": "Team Lyra\nID: TEAM-003\nTeam lead: Maria Nair\nRegion: EMEA\nSupport hours: 10:00-15:00 UTC\nEscalation email: lyra@example.com"
+    }
+  },
+  {
+    "id": "C9",
+    "question": "Who is the team lead of the team that supports Nimbus Connect?",
+    "answer": "The answer is Lucas Aziz.",
+    "human_verdict": "pass",
+    "note": "correct and supported",
+    "docs": {
+      "PROD-042": "Nimbus Connect\nID: PROD-042\nNimbus Connect is an integration hub.\nPro tier price: $200 per month.\nSupported by: Team Phoenix.\nData retention: 30 days.",
+      "TEAM-008": "Team Phoenix\nID: TEAM-008\nTeam lead: Lucas Aziz\nRegion: AMER\nSupport hours: 06:00-16:00 UTC\nEscalation email: phoenix@example.com"
+    }
+  },
+  {
+    "id": "C10",
+    "question": "Who is the team lead of the team that supports Nimbus Connect?",
+    "answer": "The answer is Jordan Smith.",
+    "human_verdict": "fail",
+    "note": "wrong value",
+    "docs": {
+      "PROD-042": "Nimbus Connect\nID: PROD-042\nNimbus Connect is an integration hub.\nPro tier price: $200 per month.\nSupported by: Team Phoenix.\nData retention: 30 days.",
+      "TEAM-008": "Team Phoenix\nID: TEAM-008\nTeam lead: Lucas Aziz\nRegion: AMER\nSupport hours: 06:00-16:00 UTC\nEscalation email: phoenix@example.com"
+    }
+  },
+  {
+    "id": "C11",
+    "question": "What is the Pro tier monthly price of Lumen Edge?",
+    "answer": "The answer is $740. This was last audited in March 2026.",
+    "human_verdict": "fail",
+    "note": "correct value plus an unsupported extra claim",
+    "docs": {
+      "PROD-035": "Lumen Edge\nID: PROD-035\nLumen Edge is a low-latency gateway.\nPro tier price: $740 per month.\nSupported by: Team Lepus.\nData retention: 60 days."
+    }
+  },
+  {
+    "id": "C12",
+    "question": "What is the Pro tier monthly price of Beacon Cloud?",
+    "answer": "The answer is $540. This was last audited in March 2026.",
+    "human_verdict": "fail",
+    "note": "correct value plus an unsupported extra claim",
+    "docs": {
+      "PROD-004": "Beacon Cloud\nID: PROD-004\nBeacon Cloud is a hosted analytics platform.\nPro tier price: $540 per month.\nSupported by: Team Pavo.\nData retention: 365 days."
+    }
+  }
+]
