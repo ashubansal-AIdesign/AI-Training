@@ -1,0 +1,5 @@
+anthropic
+pytest
+# Pick ONE tracing backend (optional). Tracing is off unless you set TRACING=langfuse or TRACING=langsmith.
+langfuse
+# langsmith

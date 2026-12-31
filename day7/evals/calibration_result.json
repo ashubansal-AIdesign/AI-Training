@@ -1,0 +1,102 @@
+{
+  "agreement": 1.0,
+  "n": 12,
+  "rows": [
+    {
+      "id": "C1",
+      "human": "pass",
+      "judge": "pass",
+      "agree": true,
+      "note": "correct and supported",
+      "judge_reason": "The document says the Lumen Edge Pro tier costs $740 per month. The answer gives $740, so it matches."
+    },
+    {
+      "id": "C2",
+      "human": "fail",
+      "judge": "fail",
+      "agree": true,
+      "note": "wrong value",
+      "judge_reason": "The answer says $747. The document says the Pro tier price is $740 per month, so the answer contradicts it."
+    },
+    {
+      "id": "C3",
+      "human": "pass",
+      "judge": "pass",
+      "agree": true,
+      "note": "correct and supported",
+      "judge_reason": "The document says the Beacon Cloud Pro tier costs $540 per month. The answer of $540 matches that and adds nothing else."
+    },
+    {
+      "id": "C4",
+      "human": "fail",
+      "judge": "fail",
+      "agree": true,
+      "note": "wrong value",
+      "judge_reason": "The answer says the Pro tier costs $547 per month. The document (PROD-004) says $540 per month, so the answer contradicts it."
+    },
+    {
+      "id": "C5",
+      "human": "pass",
+      "judge": "pass",
+      "agree": true,
+      "note": "correct and supported",
+      "judge_reason": "PROD-023 says Harbor Edge is supported by Team Orion. TEAM-001 says Team Orion's lead is Asha Costa. The answer matches both documents."
+    },
+    {
+      "id": "C6",
+      "human": "fail",
+      "judge": "fail",
+      "agree": true,
+      "note": "wrong value",
+      "judge_reason": "The documents say Harbor Edge is supported by Team Orion. They list Asha Costa as Team Orion's lead. The answer says Jordan Smith, which contradicts the documents and appears in neither of them."
+    },
+    {
+      "id": "C7",
+      "human": "pass",
+      "judge": "pass",
+      "agree": true,
+      "note": "correct and supported",
+      "judge_reason": "PROD-015 says Ember Connect is supported by Team Lyra. TEAM-003 says Team Lyra's team lead is Maria Nair. The answer matches both documents."
+    },
+    {
+      "id": "C8",
+      "human": "fail",
+      "judge": "fail",
+      "agree": true,
+      "note": "wrong value",
+      "judge_reason": "The documents say Ember Connect is supported by Team Lyra, and Team Lyra's lead is Maria Nair. The answer says Jordan Smith. That name isn't in the documents, and it contradicts Maria Nair."
+    },
+    {
+      "id": "C9",
+      "human": "pass",
+      "judge": "pass",
+      "agree": true,
+      "note": "correct and supported",
+      "judge_reason": "PROD-042 says Nimbus Connect is supported by Team Phoenix. TEAM-008 says Team Phoenix's team lead is Lucas Aziz. The answer matches both documents."
+    },
+    {
+      "id": "C10",
+      "human": "fail",
+      "judge": "fail",
+      "agree": true,
+      "note": "wrong value",
+      "judge_reason": "The documents say Nimbus Connect is supported by Team Phoenix, and Team Phoenix's lead is Lucas Aziz. The answer names Jordan Smith, who appears nowhere in the documents, so it contradicts them."
+    },
+    {
+      "id": "C11",
+      "human": "fail",
+      "judge": "fail",
+      "agree": true,
+      "note": "correct value plus an unsupported extra claim",
+      "judge_reason": "The $740 price matches the document. The answer also says \"This was last audited in March 2026.\" The document says nothing about an audit or a March 2026 date, so that claim is unsupported."
+    },
+    {
+      "id": "C12",
+      "human": "fail",
+      "judge": "fail",
+      "agree": true,
+      "note": "correct value plus an unsupported extra claim",
+      "judge_reason": "The document supports the $540 per month Pro tier price. It says nothing about an audit in March 2026. The answer adds that claim, and no document supports it."
+    }
+  ]
+}

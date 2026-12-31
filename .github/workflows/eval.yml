@@ -1,0 +1,55 @@
+# Copy this file to  .github/workflows/eval.yml  in the ROOT of your repo.
+# Folder name must match your repo exactly, including capital letters (GitHub runs on Linux, where Day7 and day7 differ).
+name: agent-evals
+
+on:
+  push:
+    branches: [main]
+    paths: ["day7/**"]
+  pull_request:
+    paths: ["day7/**"]
+  workflow_dispatch:          # run the live evals by hand: Actions tab > agent-evals > Run workflow
+  schedule:
+    - cron: "0 3 * * 1"       # and every Monday 03:00 UTC, to catch model drift
+
+defaults:
+  run:
+    working-directory: day7
+
+jobs:
+  offline-tests:              # free and fast: validates the golden set, graders, harness and judge parsing. No API key.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-ci.txt
+      - run: python make_corpus.py
+      - run: pytest -q
+
+  live-evals:                 # costs money: runs the real agent on all 25 cases and gates on regressions
+    needs: offline-tests
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}    # add it under Settings > Secrets and variables > Actions
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-ci.txt
+      - run: python make_corpus.py
+      - name: Run evals and gate on regressions
+        run: python evals/run_evals.py --baseline evals/baseline.json --max-drop 0.05 --min-pass 0.6
+      - name: Show the report in the job summary
+        if: always()
+        run: cat evals/eval_report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-report
+          path: |
+            day7/evals/eval_report.md
+            day7/evals/results.json
